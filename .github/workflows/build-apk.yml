@@ -27,7 +27,14 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$SDKMANAGER" --version
-          "$SDKMANAGER" "platforms;android-37" "platform-tools"
+          "$SDKMANAGER" --list --channel=3
+          "$SDKMANAGER" --channel=3 "platforms;android-37.0" "platform-tools"
+
+          if [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
+            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
+          fi
+
+          ls -l "$ANDROID_HOME/platforms"
 
       - name: Prepare Gradle
         run: |
